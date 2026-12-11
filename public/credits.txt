@@ -1,0 +1,27 @@
+Planet models: Sun, Earth, and Moon GLB files from vodkashot-star/solar-system,
+MIT License; model source and embedded NASA imagery credited in that project to
+NASA 3D Resources (public domain).
+Source repository: https://github.com/vodkashot-star/solar-system
+NASA models: https://github.com/nasa/NASA-3D-Resources
+The repository MIT license is included as LICENSE-MIT.txt.
+
+Andromeda galaxy image on the Astra pages: NASA/JPL-Caltech, GALEX image PIA15416.
+Source: https://photojournal.jpl.nasa.gov/catalog/PIA15416
+Local copy: public/images/andromeda-nasa.jpg
+
+Sun background image on the Sol page: NASA/GSFC/Solar Dynamics Observatory (SDO),
+PIA26681, captured September 10, 2025.
+Source: https://photojournal.jpl.nasa.gov/catalog/PIA26681
+Local copy: public/images/sun-nasa.jpg
+
+Earth background image on the Terra page: NASA Blue Marble 2007 West,
+NASA/Goddard Space Flight Center, based on NASA/NOAA data.
+Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e002131
+Local copy: public/images/earth-blue-marble.jpg
+
+Moon background image on the Luna page: NASA Goddard Space Flight Center
+Scientific Visualization Studio, full Moon visualisation based on LRO LOLA data.
+Source: https://images.nasa.gov/details/GSFC_20171208_Archive_e001861
+Local copy: public/images/moon-nasa.jpg
+Local Draco decoder files are from Google Draco and are licensed under Apache 2.0;
+the license is included in public/draco/LICENSE-APACHE-2.0.txt.
