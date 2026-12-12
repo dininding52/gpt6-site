@@ -4,13 +4,17 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { models } from '@/lib/models';
+import { useA11yEnabled } from '@/lib/useA11y';
 import CelestialCanvas from '@/components/CelestialCanvas';
 import BenchmarkChart from '@/components/BenchmarkChart';
 
 export default function HeroScroll() {
+  const a11y = useA11yEnabled();
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // The low-vision mode reads the page linearly: no split screen, no scroll scrub.
+    if (a11y || document.documentElement.dataset.a11y === 'on') return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cancelled = false;
     let dispose = () => {};
@@ -65,7 +69,7 @@ export default function HeroScroll() {
     });
 
     return () => { cancelled = true; dispose(); };
-  }, []);
+  }, [a11y]);
 
   return <>
     <section className="scroll-shell" ref={root} aria-label="Знакомство с семейством GPT-6">

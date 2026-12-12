@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { Suspense, useEffect, useMemo, useRef } from 'react';
+import { useA11yEnabled } from '@/lib/useA11y';
 
 function CameraFit() {
   const { camera, size } = useThree();
@@ -136,6 +137,8 @@ function PlanetRow({ body }: { body: 'all' | 'sun' | 'earth' | 'moon' }) {
 }
 
 export default function CelestialCanvas({ body = 'all' }: { body?: 'all' | 'sun' | 'earth' | 'moon' }) {
+  const a11y = useA11yEnabled();
+  if (a11y) return null;
   return <div className="celestial-canvas" aria-hidden="true">
     <Canvas orthographic camera={{ position: [0, 0, 8], left: -4.1, right: 4.1, top: 2.4, bottom: -2.4, near: 0.1, far: 30 }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping }} fallback={<div className="celestial-fallback" />}>
       <PlanetRow body={body} />
