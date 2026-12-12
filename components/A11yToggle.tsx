@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { AArrowDown, AArrowUp, Accessibility } from 'lucide-react';
+import { AArrowDown, AArrowUp, Type } from 'lucide-react';
 import { A11Y_EVENT, useA11yEnabled } from '@/lib/useA11y';
 
 const BODY_SIZE = { 1: 19, 2: 21, 3: 24 } as const;
@@ -69,7 +69,7 @@ export default function A11yToggle() {
         title="Клавиши Alt+A — включить или выключить режим"
         onClick={toggle}
       >
-        <Accessibility size={18} aria-hidden="true" />
+        <Type size={18} aria-hidden="true" />
         <span>{enabled ? 'Обычный вид' : 'Слабовидящим'}</span>
       </button>
       {enabled && <span className="a11y-size" role="group" aria-label="Размер текста">
